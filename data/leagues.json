@@ -1,26 +1,47 @@
 [
   {
-    "id": "league-1",
-    "name": "League 1",
-    "season": 2025,
+    "id": "rummies",
+    "name": "Rummies",
+    "season": 2026,
+    "totalTeams": 10,
+    "health": "green",
+    "status": "in_season",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "rank": 1,
+    "pointsFor": 0,
+    "pointsAgainst": 0,
+    "streak": "-"
+  },
+  {
+    "id": "cow-hide",
+    "name": "Cow Hide!",
+    "season": 2026,
     "totalTeams": 12,
     "health": "green",
-    "status": "in_season"
+    "status": "in_season",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "rank": 1,
+    "pointsFor": 0,
+    "pointsAgainst": 0,
+    "streak": "-"
   },
   {
-    "id": "league-2",
-    "name": "League 2",
-    "season": 2025,
-    "totalTeams": 10,
-    "health": "yellow",
-    "status": "in_season"
-  },
-  {
-    "id": "league-3",
-    "name": "League 3",
-    "season": 2025,
-    "totalTeams": 14,
-    "health": "red",
-    "status": "in_season"
+    "id": "jsquid2",
+    "name": "JSQUID2",
+    "season": 2026,
+    "totalTeams": 8,
+    "health": "green",
+    "status": "in_season",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "rank": 1,
+    "pointsFor": 0,
+    "pointsAgainst": 0,
+    "streak": "-"
   }
 ]

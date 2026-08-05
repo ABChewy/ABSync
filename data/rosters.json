@@ -1,0 +1,23 @@
+[
+    {
+      "leagueId": "rummies",
+      "players": [
+        { "name": "Josh Allen", "position": "QB", "team": "BUF" },
+        { "name": "Bijan Robinson", "position": "RB", "team": "ATL" },
+        { "name": "James Cook", "position": "RB", "team": "BUF" },
+        { "name": "Ja'Marr Chase", "position": "WR", "team": "CIN" },
+        { "name": "Drake London", "position": "WR", "team": "ATL" },
+        { "name": "Sam LaPorta", "position": "TE", "team": "DET" },
+        { "name": "Chris Olave", "position": "FLEX", "team": "NO" },
+        { "name": "Rhamondre Stevenson", "position": "BENCH", "team": "NE" }
+      ]
+    },
+    {
+      "leagueId": "cow-hide",
+      "players": []
+    },
+    {
+      "leagueId": "jsquid2",
+      "players": []
+    }
+  ]
