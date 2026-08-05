@@ -1,0 +1,20 @@
+[
+  {
+    "id": "player-1",
+    "firstName": "Player",
+    "lastName": "One",
+    "position": "RB",
+    "nflTeam": "TBD",
+    "status": "Active",
+    "injuryStatus": "Questionable"
+  },
+  {
+    "id": "player-2",
+    "firstName": "Player",
+    "lastName": "Two",
+    "position": "WR",
+    "nflTeam": "TBD",
+    "status": "Active",
+    "injuryStatus": null
+  }
+]

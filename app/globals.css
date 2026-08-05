@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #141619;
+  --foreground: #f0f2f5;
+  --card: #1c1f26;
+  --card-hover: #22262e;
+  --border: #2a2f38;
+  --muted: #8b929e;
+  --accent: #4a9eff;
+  --accent-hover: #6bb0ff;
+  --accent-muted: rgba(74, 158, 255, 0.12);
+  --health-green: #34d399;
+  --health-yellow: #fbbf24;
+  --health-red: #f87171;
+  --header-height: 3.75rem;
+  --nav-height: 4.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-health-green: var(--health-green);
+  --color-health-yellow: var(--health-yellow);
+  --color-health-red: var(--health-red);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}

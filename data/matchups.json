@@ -1,0 +1,22 @@
+[
+  {
+    "id": "matchup-1",
+    "leagueId": "league-1",
+    "week": 1,
+    "homeTeamId": "team-1a",
+    "awayTeamId": "team-1b",
+    "homePoints": null,
+    "awayPoints": null,
+    "status": "scheduled"
+  },
+  {
+    "id": "matchup-2",
+    "leagueId": "league-2",
+    "week": 1,
+    "homeTeamId": "team-2a",
+    "awayTeamId": "team-2b",
+    "homePoints": null,
+    "awayPoints": null,
+    "status": "scheduled"
+  }
+]

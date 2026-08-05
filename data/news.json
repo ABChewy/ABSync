@@ -1,0 +1,11 @@
+[
+  {
+    "id": "news-1",
+    "playerId": "player-1",
+    "title": "Injury update placeholder",
+    "summary": "Injury and news items will be populated from Sleeper and external feeds.",
+    "category": "injury",
+    "publishedAt": "2025-08-05T12:00:00.000Z",
+    "source": "Placeholder"
+  }
+]

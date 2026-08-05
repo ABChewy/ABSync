@@ -1,0 +1,42 @@
+[
+  {
+    "id": "team-1a",
+    "leagueId": "league-1",
+    "name": "Team A",
+    "ownerName": "Owner A",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "pointsFor": 0
+  },
+  {
+    "id": "team-1b",
+    "leagueId": "league-1",
+    "name": "Team B",
+    "ownerName": "Owner B",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "pointsFor": 0
+  },
+  {
+    "id": "team-2a",
+    "leagueId": "league-2",
+    "name": "Team C",
+    "ownerName": "Owner C",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "pointsFor": 0
+  },
+  {
+    "id": "team-2b",
+    "leagueId": "league-2",
+    "name": "Team D",
+    "ownerName": "Owner D",
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "pointsFor": 0
+  }
+]
