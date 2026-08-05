@@ -13,24 +13,37 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="mx-auto max-w-lg space-y-4 px-4 pb-[calc(var(--nav-height)+env(safe-area-inset-bottom)+1rem)] pt-[calc(var(--header-height)+1.25rem)]">
-        <div className="mb-2">
-          <p className="text-xs font-medium uppercase tracking-widest text-accent">
-            Dashboard
+      <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+env(safe-area-inset-bottom)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
+
+        {/* Welcome */}
+        <section className="mb-8">
+          <p className="text-sm text-muted">
+            Welcome back
           </p>
-          <p className="mt-1 text-sm text-muted">
-            Your fantasy command center
+
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">
+            Season Dashboard
+          </h1>
+
+          <p className="mt-2 text-sm text-muted">
+            {leagues.length} leagues • Everything you need in one place
           </p>
+        </section>
+
+        <div className="space-y-6">
+          <TodaysTasksCard />
+
+          <WeeklyMatchupsCard
+            matchups={matchups}
+            teams={teams}
+            leagues={leagues}
+          />
+
+          <MyLeaguesCard leagues={leagues} />
+
+          <InjuryNewsCard news={news} />
         </div>
 
-        <TodaysTasksCard />
-        <WeeklyMatchupsCard
-          matchups={matchups}
-          teams={teams}
-          leagues={leagues}
-        />
-        <MyLeaguesCard leagues={leagues} />
-        <InjuryNewsCard news={news} />
       </main>
 
       <BottomNav active="home" />
