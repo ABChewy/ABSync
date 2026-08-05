@@ -11,34 +11,70 @@ export function MyLeaguesCard({ leagues }: MyLeaguesCardProps) {
   if (leagues.length === 0) {
     return (
       <Card title="My Leagues">
-        <PlaceholderText>Connect a league to get started.</PlaceholderText>
+        <PlaceholderText>
+          Connect a league to get started.
+        </PlaceholderText>
       </Card>
     );
   }
 
   return (
     <Card title="My Leagues">
-      <ul className="space-y-2">
+      <div className="space-y-4">
         {leagues.map((league) => (
-          <li
+          <div
             key={league.id}
-            className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/30 px-4 py-3 transition-colors hover:bg-card-hover"
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-200 hover:border-[#4A9EFF]/40 hover:bg-white/[0.05]"
           >
-            <HealthIndicator
-              status={league.health}
-              label={`${league.name} health`}
-            />
-            <div className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-foreground">
-                {league.name}
-              </span>
-              <span className="text-xs text-muted">
-                {league.totalTeams} teams · {league.season}
-              </span>
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-xl">🏆</span>
+
+                <div>
+                  <h3 className="font-semibold">
+                    {league.name}
+                  </h3>
+
+                  <p className="text-xs text-muted">
+                    {league.totalTeams} Teams • {league.season}
+                  </p>
+                </div>
+              </div>
+
+              <HealthIndicator
+                status={league.health}
+                label={`${league.name} health`}
+              />
             </div>
-          </li>
+
+            <div className="grid grid-cols-2 gap-3 text-sm">
+
+              <div>
+                <p className="text-muted">Record</p>
+                <p className="font-semibold">7-3</p>
+              </div>
+
+              <div>
+                <p className="text-muted">Standing</p>
+                <p className="font-semibold">2nd</p>
+              </div>
+
+              <div>
+                <p className="text-muted">Points For</p>
+                <p className="font-semibold">1,482.6</p>
+              </div>
+
+              <div>
+                <p className="text-muted">Trend</p>
+                <p className="font-semibold text-green-400">
+                  ▲ Won 3
+                </p>
+              </div>
+
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </Card>
   );
 }

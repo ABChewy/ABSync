@@ -4,6 +4,7 @@ import { TodaysTasksCard } from "@/components/dashboard/TodaysTasksCard";
 import { WeeklyMatchupsCard } from "@/components/dashboard/WeeklyMatchupsCard";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Header } from "@/components/layout/Header";
+import { LeagueSelector } from "@/components/selectors/LeagueSelector";
 import { getDashboardData } from "@/lib/data";
 
 export default function Home() {
@@ -29,6 +30,9 @@ export default function Home() {
             {leagues.length} leagues • Everything you need in one place
           </p>
         </section>
+
+        {/* League Selector */}
+        <LeagueSelector />
 
         <div className="space-y-6">
           <TodaysTasksCard />
