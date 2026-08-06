@@ -7,7 +7,7 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
+      <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+env(safe-area-inset-bottom)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
 
         <section className="mb-8">
           <p className="text-sm text-muted">
@@ -19,17 +19,15 @@ export default function SettingsPage() {
           </h1>
 
           <p className="mt-2 text-sm text-muted">
-            Configure ABSync and connected services.
+            Connect your Sleeper account to automatically sync your fantasy leagues.
           </p>
         </section>
 
-        <div className="space-y-6">
-          <SleeperAccountCard />
-        </div>
+        <SleeperAccountCard />
 
       </main>
 
-      <BottomNav active="home" />
+      <BottomNav active="settings" />
     </div>
   );
 }

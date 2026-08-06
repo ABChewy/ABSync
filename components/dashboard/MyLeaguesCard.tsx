@@ -1,97 +1,49 @@
-import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { PlaceholderText } from "@/components/ui/PlaceholderText";
-import { HealthIndicator } from "@/components/ui/HealthIndicator";
-import type { League } from "@/types";
+"use client";
 
-type MyLeaguesCardProps = {
-  leagues: League[];
+import Link from "next/link";
+
+import type { SleeperLeague } from "@/types/sleeper";
+
+type Props = {
+  leagues: SleeperLeague[];
 };
 
-export function MyLeaguesCard({ leagues }: MyLeaguesCardProps) {
-  if (leagues.length === 0) {
-    return (
-      <Card title="My Leagues">
-        <PlaceholderText>
-          Connect a league to get started.
-        </PlaceholderText>
-      </Card>
-    );
-  }
-
+export function MyLeaguesCard({ leagues }: Props) {
   return (
-    <Card title="My Leagues">
-      <div className="space-y-4">
-        {leagues.map((league) => (
-          <Link
-            key={league.id}
-            href={`/league/${league.id}`}
-            className="block"
-          >
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-200 hover:border-[#4A9EFF]/40 hover:bg-white/[0.05] hover:scale-[1.01] active:scale-[0.99] cursor-pointer">
-              <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">🏆</span>
+    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-lg font-semibold">
+          My Leagues
+        </h2>
 
-                  <div>
-                    <h3 className="font-semibold">
-                      {league.name}
-                    </h3>
-
-                    <p className="text-xs text-muted">
-                      {league.totalTeams} Teams • {league.season}
-                    </p>
-                  </div>
-                </div>
-
-                <HealthIndicator
-                  status={league.health}
-                  label={`${league.name} health`}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <p className="text-muted">Record</p>
-                  <p className="font-semibold">
-                    {league.wins}-{league.losses}
-                    {league.ties > 0 ? `-${league.ties}` : ""}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-muted">Standing</p>
-                  <p className="font-semibold">
-                    #{league.rank}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-muted">Points For</p>
-                  <p className="font-semibold">
-                    {league.pointsFor.toFixed(1)}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-muted">Streak</p>
-                  <p
-                    className={`font-semibold ${
-                      league.streak.startsWith("W")
-                        ? "text-green-400"
-                        : league.streak.startsWith("L")
-                        ? "text-red-400"
-                        : "text-gray-400"
-                    }`}
-                  >
-                    {league.streak}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Link>
-        ))}
+        <span className="text-sm text-muted">
+          {leagues.length}
+        </span>
       </div>
-    </Card>
+
+      {leagues.length === 0 ? (
+        <p className="text-sm text-muted">
+          No leagues connected.
+        </p>
+      ) : (
+        <div className="space-y-3">
+          {leagues.map((league) => (
+            <Link
+              key={league.league_id}
+              href={`/league/${league.league_id}`}
+              className="block rounded-xl border border-white/10 p-4 transition-colors hover:bg-white/5"
+            >
+              <div className="font-medium">
+                {league.name}
+              </div>
+
+              <div className="mt-1 text-sm text-muted">
+                {league.total_rosters} Teams • {league.season}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

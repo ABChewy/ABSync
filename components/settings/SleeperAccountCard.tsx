@@ -55,14 +55,8 @@ export function SleeperAccountCard() {
         disabled={loading}
         className="mt-5 w-full rounded-xl bg-[#4A9EFF] px-4 py-3 font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {loading ? "Connecting..." : "Connect"}
+        {loading ? "Connecting..." : connected ? "Reconnect" : "Connect"}
       </button>
-
-      {error && (
-        <p className="mt-3 text-sm text-red-400">
-          {error}
-        </p>
-      )}
 
       {connected && (
         <button
@@ -73,61 +67,30 @@ export function SleeperAccountCard() {
         </button>
       )}
 
-      <div className="mt-5 rounded-xl border border-white/10 bg-background/40 p-4">
-        <p className="text-sm">
-          <span className="font-medium">Status:</span>{" "}
-          {connected ? (
-            <span className="text-green-400">✓ Connected</span>
-          ) : (
-            <span className="text-muted">Not Connected</span>
-          )}
+      {error && (
+        <p className="mt-4 text-sm text-red-400">
+          {error}
         </p>
+      )}
 
-        {user && (
-          <>
-            <p className="mt-3 text-sm">
-              <span className="font-medium">Display Name:</span> {user.display_name}
-            </p>
+      {user && (
+        <div className="mt-6 rounded-xl border border-white/10 bg-background/40 p-4">
+          <p className="font-medium">
+            {user.display_name}
+          </p>
 
-            <p className="text-sm">
-              <span className="font-medium">Username:</span> {user.username}
-            </p>
+          <p className="text-sm text-muted">
+            @{user.username}
+          </p>
 
-            <p className="text-xs text-muted break-all">
-              User ID: {user.user_id}
-            </p>
-
-            <div className="mt-5 border-t border-white/10 pt-4">
-              <h3 className="mb-3 font-semibold">
-                Leagues ({leagues.length})
-              </h3>
-
-              {leagues.length === 0 ? (
-                <p className="text-sm text-muted">
-                  No leagues found.
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {leagues.map((league) => (
-                    <div
-                      key={league.league_id}
-                      className="rounded-xl border border-white/10 p-3"
-                    >
-                      <div className="font-medium">
-                        {league.name}
-                      </div>
-
-                      <div className="text-sm text-muted">
-                        {league.total_rosters} teams • {league.season}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </>
-        )}
-      </div>
+          <p className="mt-4 text-sm">
+            Connected leagues:{" "}
+            <span className="font-medium">
+              {leagues.length}
+            </span>
+          </p>
+        </div>
+      )}
     </div>
   );
 }

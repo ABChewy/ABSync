@@ -1,100 +1,138 @@
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 
-import { Header } from "@/components/layout/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
-import { SectionCard } from "@/components/ui/SectionCard";
+import { Header } from "@/components/layout/Header";
+import { LineupSlot } from "@/components/ui/LineupSlot";
 import { PlayerCard } from "@/components/ui/PlayerCard";
-import { getLeague, getRoster } from "@/lib/data";
+
+import { getLeague } from "@/lib/data";
+import {
+  getLeagueRoster,
+  getPlayers,
+} from "@/lib/sleeper";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-const POSITION_ORDER = [
+const STARTER_SLOTS = [
   "QB",
   "RB",
+  "RB",
+  "WR",
   "WR",
   "TE",
   "FLEX",
-  "SUPER FLEX",
-  "K",
-  "DEF",
-  "BENCH",
+  "FLEX",
+  "SUPER",
 ];
 
-export default function RosterPage({ params }: Props) {
-  const league = getLeague(params.id);
+export default async function RosterPage({
+  params,
+}: Props) {
+  const { id } = await params;
+
+  const league = getLeague(id);
 
   if (!league) {
     notFound();
   }
 
-  const roster = getRoster(league.id);
+  const rosters = await getLeagueRoster(id);
+
+  const roster =
+    rosters.find(
+      (r: any) => r.owner_id === league.user_id
+    ) ?? rosters[0];
+
+  const starters = roster.starters.filter(
+    (id: string | null) => id
+  );
+
+  const bench = roster.players.filter(
+    (id: string) => !starters.includes(id)
+  );
+
+  const allPlayers = await getPlayers(roster.players);
+
+  const playerMap = new Map(
+    allPlayers.map((player) => [
+      player.player_id,
+      player,
+    ])
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
       <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
-        <Link
-          href={`/league/${league.id}`}
-          className="mb-6 inline-flex items-center gap-2 text-sm text-[#4A9EFF] hover:underline"
-        >
-          <ChevronLeft size={16} />
-          {league.name}
-        </Link>
 
         <section className="mb-8">
-          <p className="text-sm text-muted">League</p>
+          <p className="text-sm text-muted">
+            Roster
+          </p>
 
           <h1 className="mt-1 text-3xl font-bold">
-            Roster
+            {league.name}
           </h1>
 
           <p className="mt-2 text-sm text-muted">
-            {league.name}
+            {roster.players.length} Players
           </p>
         </section>
 
-        <SectionCard title="Roster">
-          {roster.length === 0 ? (
-            <p className="text-muted">
-              No roster data available.
-            </p>
-          ) : (
-            <div className="space-y-6">
-              {POSITION_ORDER.map((position) => {
-                const players = roster.filter(
-                  (player) => player.position === position
-                );
+        <section>
+          <h2 className="mb-4 text-xl font-semibold">
+            Starting Lineup
+          </h2>
 
-                if (players.length === 0) return null;
+          <div className="space-y-3">
+            {starters.map((playerId: string, index: number) => {
+              const player = playerMap.get(playerId);
 
-                return (
-                  <div key={position}>
-                    <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#4A9EFF]">
-                      {position}
-                    </h3>
+              if (!player) {
+                return null;
+              }
 
-                    <div className="space-y-2">
-                      {players.map((player) => (
-                        <PlayerCard
-                          key={`${position}-${player.name}`}
-                          name={player.name}
-                          position={player.position}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </SectionCard>
+              return (
+                <LineupSlot
+                  key={playerId}
+                  player={player}
+                  slot={
+                    STARTER_SLOTS[index] ?? "BN"
+                  }
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="mb-4 text-xl font-semibold">
+            Bench
+          </h2>
+
+          <div className="space-y-3">
+            {bench.map((playerId: string) => {
+              const player = playerMap.get(playerId);
+
+              if (!player) {
+                return null;
+              }
+
+              return (
+                <PlayerCard
+                  key={playerId}
+                  player={player}
+                />
+              );
+            })}
+          </div>
+        </section>
+
       </main>
 
       <BottomNav active="leagues" />

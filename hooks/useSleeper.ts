@@ -1,22 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import {
+  getSleeperAccount,
+  getSleeperLeagues,
+} from "@/lib/sleeper-service";
+
+import type {
+  SleeperLeague,
+  SleeperRoster,
+  SleeperUser,
+} from "@/types/sleeper";
+
 import { useLocalStorage } from "./useLocalStorage";
-import { getUser, getUserLeagues } from "@/lib/sleeper";
-
-export interface SleeperUser {
-  user_id: string;
-  username: string;
-  display_name: string;
-  avatar?: string;
-}
-
-export interface SleeperLeague {
-  league_id: string;
-  name: string;
-  season: string;
-  total_rosters: number;
-}
+import { getLeagueRoster } from "@/lib/sleeper";
 
 export function useSleeper() {
   const {
@@ -26,41 +24,74 @@ export function useSleeper() {
 
   const [user, setUser] = useState<SleeperUser | null>(null);
   const [leagues, setLeagues] = useState<SleeperLeague[]>([]);
+  const [rosters, setRosters] = useState<
+    Record<string, SleeperRoster[]>
+  >({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const connected = username.trim().length > 0;
+
+  async function loadAccount(savedUsername: string) {
+    const account = await getSleeperAccount(savedUsername);
+    const sleeperLeagues = await getSleeperLeagues(account.user_id);
+
+    setUser(account);
+    setLeagues(sleeperLeagues);
+
+    const rosterMap: Record<string, SleeperRoster[]> = {};
+
+    await Promise.all(
+      sleeperLeagues.map(async (league) => {
+        rosterMap[league.league_id] = await getLeagueRoster(
+          league.league_id
+        );
+      })
+    );
+
+    setRosters(rosterMap);
+  }
+
+  useEffect(() => {
+    if (!username) {
+      setUser(null);
+      setLeagues([]);
+      setRosters({});
+      return;
+    }
+
+    loadAccount(username).catch(() => {
+      setUser(null);
+      setLeagues([]);
+      setRosters({});
+      setError("Unable to load Sleeper account.");
+    });
+  }, [username]);
 
   async function connect(newUsername: string) {
     setLoading(true);
     setError("");
 
     try {
-      const sleeperUser = (await getUser(
+      const account = await getSleeperAccount(
         newUsername.trim()
-      )) as SleeperUser;
+      );
 
-      const sleeperLeagues = (await getUserLeagues(
-        sleeperUser.user_id,
-        new Date().getFullYear()
-      )) as SleeperLeague[];
+      setUsername(account.username);
 
-      setUser(sleeperUser);
-      setLeagues(sleeperLeagues);
-      setUsername(sleeperUser.username);
+      await loadAccount(account.username);
     } catch {
-      setUser(null);
-      setLeagues([]);
-      setError("Unable to connect to Sleeper.");
+      setError("Sleeper username not found.");
     } finally {
       setLoading(false);
     }
   }
 
   function disconnect() {
+    setUsername("");
     setUser(null);
     setLeagues([]);
-    setUsername("");
+    setRosters({});
     setError("");
   }
 
@@ -68,6 +99,7 @@ export function useSleeper() {
     username,
     user,
     leagues,
+    rosters,
     connected,
     loading,
     error,

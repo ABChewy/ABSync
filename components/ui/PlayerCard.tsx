@@ -1,43 +1,58 @@
-import { User } from "lucide-react";
+import type { SleeperPlayer } from "@/types/sleeper";
 
-type PlayerCardProps = {
-  name: string;
-  position: string;
-  team?: string;
-  injury?: string;
+type Props = {
+  player: SleeperPlayer;
 };
 
 export function PlayerCard({
-  name,
-  position,
-  team,
-  injury,
-}: PlayerCardProps) {
+  player,
+}: Props) {
+  const position =
+    player.fantasy_positions?.join("/") ??
+    player.position ??
+    "--";
+
+  const statusColor = player.injury_status
+    ? "text-yellow-400"
+    : player.active
+      ? "text-green-400"
+      : "text-red-400";
+
+  const statusText = player.injury_status
+    ? player.injury_status
+    : player.active
+      ? "Active"
+      : "Inactive";
+
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:bg-white/[0.05]">
-      <div className="rounded-xl bg-[#4A9EFF]/10 p-3">
-        <User
-          size={22}
-          className="text-[#4A9EFF]"
-        />
+    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:bg-white/[0.05]">
+      <div className="flex items-start justify-between">
+        <div>
+          <h3 className="font-semibold text-base">
+            {player.full_name}
+          </h3>
+
+          <p className="mt-1 text-sm text-muted">
+            {position} • {player.team}
+          </p>
+        </div>
+
+        {player.number && (
+          <span className="rounded-lg border border-white/10 px-2 py-1 text-xs text-muted">
+            #{player.number}
+          </span>
+        )}
       </div>
 
-      <div className="flex-1">
-        <p className="font-semibold">
-          {name}
-        </p>
-
-        <p className="text-sm text-muted">
-          {team ? `${team} • ` : ""}
-          {position}
-        </p>
-      </div>
-
-      {injury && (
-        <span className="rounded-full bg-red-500/15 px-2 py-1 text-xs font-medium text-red-400">
-          {injury}
+      <div className="mt-4 flex items-center justify-between text-xs">
+        <span className="text-muted">
+          Age {player.age ?? "--"} • Exp {player.years_exp ?? "--"}
         </span>
-      )}
+
+        <span className={statusColor}>
+          {statusText}
+        </span>
+      </div>
     </div>
   );
 }

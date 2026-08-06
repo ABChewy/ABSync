@@ -1,52 +1,41 @@
-import { InjuryNewsCard } from "@/components/dashboard/InjuryNewsCard";
-import { MyLeaguesCard } from "@/components/dashboard/MyLeaguesCard";
-import { TodaysTasksCard } from "@/components/dashboard/TodaysTasksCard";
-import { WeeklyMatchupsCard } from "@/components/dashboard/WeeklyMatchupsCard";
-import { BottomNav } from "@/components/layout/BottomNav";
+"use client";
+
 import { Header } from "@/components/layout/Header";
-import { LeagueSelector } from "@/components/selectors/LeagueSelector";
-import { getDashboardData } from "@/lib/data";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { PremiumDashboard } from "@/components/dashboard/premium/PremiumDashboard";
+
+import { useDashboard } from "@/hooks/useDashboard";
 
 export default function Home() {
-  const { leagues, teams, matchups, news } = getDashboardData();
+  const {
+    connected,
+    loading,
+    leagues,
+  } = useDashboard();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+env(safe-area-inset-bottom)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
+      <main className="mx-auto max-w-lg px-5 pb-[calc(var(--nav-height)+2rem)] pt-[calc(var(--header-height)+1.75rem)]">
 
-        {/* Welcome */}
-        <section className="mb-8">
-          <p className="text-sm text-muted">
-            Welcome back
-          </p>
+        {!connected && (
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            Connect your Sleeper account in Settings to begin.
+          </div>
+        )}
 
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">
-            Season Dashboard
-          </h1>
+        {connected && loading && (
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            Loading dashboard...
+          </div>
+        )}
 
-          <p className="mt-2 text-sm text-muted">
-            {leagues.length} leagues • Everything you need in one place
-          </p>
-        </section>
-
-        {/* League Selector */}
-        <LeagueSelector />
-
-        <div className="space-y-6">
-          <TodaysTasksCard />
-
-          <WeeklyMatchupsCard
-            matchups={matchups}
-            teams={teams}
+        {connected && !loading && (
+          <PremiumDashboard
             leagues={leagues}
           />
-
-          <MyLeaguesCard leagues={leagues} />
-
-          <InjuryNewsCard news={news} />
-        </div>
+        )}
 
       </main>
 
