@@ -44,6 +44,10 @@ export interface SleeperUser {
     roster_id: number;
     matchup_id: number;
     points: number;
+    status?: "scheduled" | "in_progress" | "final";
+    start_time?: number;
+    projected_points?: number;
+    probability?: number;
   
     players: string[];
     starters: string[];

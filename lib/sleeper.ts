@@ -82,7 +82,12 @@ export async function getLeagueMatchups(
     throw new Error("Unable to load matchups.");
   }
 
-  return response.json();
+  const json = await response.json();
+
+  // eslint-disable-next-line no-console
+  console.log("RAW MATCHUPS", { leagueId, week, payload: json });
+
+  return json;
 }
 
 export async function getPlayer(

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { getLeagueDashboard } from "@/lib/sleeper-service";
+import { getCurrentNFLWeek } from "@/lib/currentWeek";
 
 import {
   getMatchup,
@@ -16,6 +17,9 @@ import type {
 } from "@/types/dashboard";
 
 export function useDashboard() {
+  // Development probe: confirm hook executes when dashboard renders
+  // eslint-disable-next-line no-console
+  console.log("useDashboard() CALLED");
   const {
     connected,
     loading: sleeperLoading,
@@ -42,6 +46,8 @@ export function useDashboard() {
         const results: DashboardLeagueData[] = [];
 
         for (const league of leagues) {
+          // eslint-disable-next-line no-console
+          console.log("BEFORE getLeagueDashboard", league.league_id);
           const {
             rosters,
             users,
@@ -49,6 +55,24 @@ export function useDashboard() {
           } = await getLeagueDashboard(
             league.league_id
           );
+          // eslint-disable-next-line no-console
+          console.log("AFTER getLeagueDashboard", league.league_id);
+
+            const week = getCurrentNFLWeek();
+            // eslint-disable-next-line no-console
+            console.groupCollapsed(`DEBUG MATCHUP - ${league.name} (${league.league_id})`);
+            // eslint-disable-next-line no-console
+            console.log("CURRENT WEEK", week);
+            // eslint-disable-next-line no-console
+            console.log("RAW MATCHUPS", {
+              leagueId: league.league_id,
+              leagueName: league.name,
+              week,
+              rosterCount: rosters?.length ?? 0,
+              usersCount: users?.length ?? 0,
+              matchupsCount: matchups?.length ?? 0,
+              matchupsPayload: matchups,
+            });
 
           const roster =
             rosters.find(
@@ -70,6 +94,8 @@ export function useDashboard() {
             season: league.season,
 
             avatar: league.avatar,
+            teamAvatar: owner?.avatar ?? null,
+            streak: null,
 
             totalTeams:
               league.total_rosters,
@@ -95,22 +121,28 @@ export function useDashboard() {
               ),
 
             pointsFor:
-              roster.settings.fpts +
-              roster.settings.fpts_decimal /
-                100,
+              (roster.settings?.fpts ?? 0) +
+              ((roster.settings?.fpts_decimal ?? 0) / 100),
 
             pointsAgainst:
-              roster.settings.fpts_against +
-              roster.settings
-                .fpts_against_decimal /
-                100,
+              (roster.settings?.fpts_against ?? 0) +
+              ((roster.settings?.fpts_against_decimal ?? 0) / 100),
 
-            matchup: getMatchup(
-              roster,
-              rosters,
-              users,
-              matchups
-            ),
+            matchup: (() => {
+              const week = getCurrentNFLWeek();
+              const m = getMatchup(
+                roster,
+                rosters,
+                users,
+                matchups,
+                { leagueId: league.league_id, leagueName: league.name, week }
+              );
+
+              // eslint-disable-next-line no-console
+              console.groupEnd();
+
+              return m;
+            })(),
           });
         }
 

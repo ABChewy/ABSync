@@ -1,6 +1,12 @@
 export interface DashboardMatchup {
     opponentName: string;
     opponentRosterId: number;
+    opponentAvatar?: string | null;
+    status?: "scheduled" | "in_progress" | "final";
+    kickoffTime?: number;
+    projectedMyPoints?: number;
+    projectedOpponentPoints?: number;
+    winProbability?: number;
   
     myPoints: number;
     opponentPoints: number;
@@ -11,12 +17,8 @@ export interface DashboardMatchup {
     leagueName: string;
     season: string;
     avatar: string | null;
-  
-    totalTeams: number;
-  
-    teamName: string;
-  
-    wins: number;
+    teamAvatar?: string | null;
+    streak?: string | null;
     losses: number;
     ties: number;
   
